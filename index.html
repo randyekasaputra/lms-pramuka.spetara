@@ -627,29 +627,294 @@
     background-image: radial-gradient(circle at 95% 4%, rgba(53, 99, 51, 0.06) 0%, transparent 28%);
   }
 
-  /* TOPBAR */
-  .topbar {
-    background: linear-gradient(180deg, #efe7d6 0%, #f4efe4 100%);
-    border-bottom: 1px solid rgba(216, 204, 180, 0.75);
-    padding: 0.78rem 1.4rem;
+  /* TOPBAR — MODERN MINIMALIST SAAS */
+  .saas-topbar {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', sans-serif;
+    background: #FFFFFF;
+    height: 72px;
+    padding: 0 24px;
+    border-bottom: 1px solid #E5E7EB;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+  }
+
+  .saas-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .saas-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .saas-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #203A28;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
     position: relative;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 150ms ease;
+  }
+
+  .saas-icon-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .saas-icon-btn:hover {
+    background: #F3F4F6;
+    border-color: #D1D5DB;
+  }
+
+  .saas-icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  .saas-icon-btn:focus-visible,
+  .saas-profile-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(32, 58, 40, 0.16);
+  }
+
+  .saas-notif-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #EF4444;
+    border: 1.5px solid #FFFFFF;
+  }
+
+  .saas-page-heading {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .saas-page-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #203A28;
+    line-height: 1.25;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .saas-page-subtitle {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #6B7280;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .saas-topbar-divider {
+    width: 1px;
+    height: 28px;
+    background: #E5E7EB;
+    flex-shrink: 0;
+  }
+
+  .saas-profile-dropdown {
+    position: relative;
+  }
+
+  .saas-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 5px 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .saas-profile-btn:hover,
+  .saas-profile-btn[aria-expanded="true"] {
+    background: #F9FAFB;
+    border-color: #E5E7EB;
+  }
+
+  .saas-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #203A28;
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #D4AB63;
+    flex-shrink: 0;
     overflow: hidden;
   }
 
-  .topbar-leaf {
-    position: absolute;
-    top: -4px;
-    pointer-events: none;
-    opacity: 0.85;
-    z-index: 0;
+  .saas-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
-  .topbar-leaf-left { left: 0; width: 120px; }
-  .topbar-leaf-right { right: 0; width: 140px; }
-  .topbar > * { position: relative; z-index: 1; }
+
+  .saas-profile-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .saas-profile-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #203A28;
+  }
+
+  .saas-profile-role {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #6B7280;
+  }
+
+  .saas-chevron {
+    width: 16px;
+    height: 16px;
+    color: #6B7280;
+    transition: transform 180ms ease;
+  }
+
+  .saas-profile-btn[aria-expanded="true"] .saas-chevron {
+    transform: rotate(180deg);
+  }
+
+  .saas-profile-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 215px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 10px 25px rgba(17, 24, 39, 0.08);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+  }
+
+  .saas-profile-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .saas-menu-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #203A28;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .saas-menu-item svg {
+    width: 16px;
+    height: 16px;
+    color: #6B7280;
+    flex-shrink: 0;
+  }
+
+  .saas-menu-item:hover {
+    background: #F3F4F6;
+  }
+
+  .saas-menu-item.danger {
+    color: #DC2626;
+  }
+
+  .saas-menu-item.danger svg {
+    color: #DC2626;
+  }
+
+  .saas-menu-item.danger:hover {
+    background: #FEF2F2;
+  }
+
+  .saas-menu-divider {
+    height: 1px;
+    background: #E5E7EB;
+    margin: 5px 4px;
+  }
+
+  @media (min-width: 992px) {
+    .app-shell.sidebar-collapsed .scout-sidebar {
+      width: 0;
+      min-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      box-shadow: none;
+    }
+    .scout-sidebar {
+      transition: width 200ms ease, opacity 180ms ease, transform 250ms ease;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .saas-topbar {
+      height: 64px;
+      padding: 0 16px;
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .saas-profile-meta,
+    .saas-chevron,
+    .saas-topbar-divider {
+      display: none;
+    }
+    .saas-profile-btn {
+      padding: 2px;
+    }
+    .saas-page-subtitle {
+      display: none;
+    }
+  }
 
   .search-pill {
     background: #ffffff;
@@ -1342,30 +1607,70 @@
   </aside>
 
   <div class="app-main">
-    <header class="topbar">
-      <svg class="topbar-leaf topbar-leaf-left" viewBox="0 0 120 46" fill="none" aria-hidden="true">
-        <path d="M0 0H52C38 14 22 22 4 24L0 0Z" fill="#5F7E3D" opacity="0.55"/>
-        <path d="M22 4C34 10 42 20 34 32C24 28 18 18 22 4Z" fill="#7C9A4B" opacity="0.72"/>
-        <path d="M52 2C62 6 70 12 66 22C56 20 50 12 52 2Z" fill="#8EAD58" opacity="0.65"/>
-      </svg>
-      <svg class="topbar-leaf topbar-leaf-right" viewBox="0 0 140 46" fill="none" aria-hidden="true">
-        <path d="M140 0H76C94 16 114 24 136 26L140 0Z" fill="#4D6B31" opacity="0.5"/>
-        <path d="M98 4C84 12 76 22 86 34C98 28 104 18 98 4Z" fill="#6F8F44" opacity="0.72"/>
-        <path d="M68 2C56 8 48 15 54 24C64 22 70 14 68 2Z" fill="#8EAD58" opacity="0.65"/>
-      </svg>
-      <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-sm btn-outline-success d-lg-none" onclick="toggleSidebar('adminSidebar')"><i class="bi bi-list fs-5"></i></button>
-        <span class="fw-bold text-success-emphasis" id="adminPageTitle">Dashboard Pembina</span>
-      </div>
-      <div class="d-flex align-items-center gap-3">
-        <button class="btn btn-sm btn-light border rounded-circle position-relative" onclick="switchAdminSection('notifikasi')" title="Pengumuman">
-          <i class="bi bi-bell"></i>
-          <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+    <header class="saas-topbar">
+      <div class="saas-topbar-left">
+        <button
+          type="button"
+          class="saas-icon-btn"
+          onclick="toggleSidebar('adminSidebar')"
+          title="Tampilkan / Sembunyikan Menu"
+          aria-label="Toggle Sidebar"
+        >
+          <i data-lucide="menu"></i>
         </button>
-        <div class="d-flex align-items-center gap-2">
-          <div class="scout-avatar" style="width:34px;height:34px;font-size:0.85rem;"><i class="bi bi-person-fill"></i></div>
-          <span class="badge rounded-pill bg-warning text-dark" id="adminRoleBadge">ADMIN</span>
-          <span class="small fw-semibold" id="adminUserName">-</span>
+        <div class="saas-page-heading">
+          <h1 class="saas-page-title" id="adminPageTitle">Dashboard Pembina</h1>
+          <span class="saas-page-subtitle" id="adminPageSubtitle">Ringkasan aktivitas dan perkembangan Pramuka</span>
+        </div>
+      </div>
+
+      <div class="saas-topbar-right">
+        <button
+          type="button"
+          class="saas-icon-btn"
+          onclick="switchAdminSection('notifikasi')"
+          title="Notifikasi & Pengumuman"
+          aria-label="Notifikasi"
+        >
+          <i data-lucide="bell"></i>
+          <span id="adminNotifDot" class="saas-notif-dot d-none"></span>
+        </button>
+
+        <span class="saas-topbar-divider" aria-hidden="true"></span>
+
+        <div class="saas-profile-dropdown">
+          <button
+            type="button"
+            class="saas-profile-btn"
+            id="adminProfileTrigger"
+            onclick="toggleTopbarProfileMenu('adminProfileMenu', this)"
+            aria-expanded="false"
+            aria-haspopup="true"
+            title="Menu Profil"
+          >
+            <div class="saas-avatar" id="adminTopAvatar">P</div>
+            <div class="saas-profile-meta">
+              <span class="saas-profile-name" id="adminUserName">-</span>
+              <span class="saas-profile-role" id="adminRoleBadge">Pembina Pramuka</span>
+            </div>
+            <i data-lucide="chevron-down" class="saas-chevron"></i>
+          </button>
+
+          <div id="adminProfileMenu" class="saas-profile-menu" role="menu">
+            <button type="button" class="saas-menu-item" role="menuitem" onclick="closeTopbarProfileMenus(); switchAdminSection('poin');">
+              <i data-lucide="user"></i><span>Profil Saya</span>
+            </button>
+            <button type="button" class="saas-menu-item" role="menuitem" onclick="closeTopbarProfileMenus(); openChangePasswordModal(false);">
+              <i data-lucide="key-round"></i><span>Ganti Password</span>
+            </button>
+            <button type="button" class="saas-menu-item" role="menuitem" onclick="closeTopbarProfileMenus(); switchAdminSection('pengaturan');">
+              <i data-lucide="settings"></i><span>Pengaturan Akun</span>
+            </button>
+            <div class="saas-menu-divider"></div>
+            <button type="button" class="saas-menu-item danger" role="menuitem" onclick="closeTopbarProfileMenus(); handleLogout();">
+              <i data-lucide="log-out"></i><span>Logout</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -2156,31 +2461,69 @@
     </div>
 
     <!-- TOPBAR DESKTOP -->
-    <header class="topbar">
-      <svg class="topbar-leaf topbar-leaf-left" viewBox="0 0 120 46" fill="none" aria-hidden="true">
-        <path d="M0 0H52C38 14 22 22 4 24L0 0Z" fill="#5F7E3D" opacity="0.55"/>
-        <path d="M22 4C34 10 42 20 34 32C24 28 18 18 22 4Z" fill="#7C9A4B" opacity="0.72"/>
-        <path d="M52 2C62 6 70 12 66 22C56 20 50 12 52 2Z" fill="#8EAD58" opacity="0.65"/>
-      </svg>
-      <svg class="topbar-leaf topbar-leaf-right" viewBox="0 0 140 46" fill="none" aria-hidden="true">
-        <path d="M140 0H76C94 16 114 24 136 26L140 0Z" fill="#4D6B31" opacity="0.5"/>
-        <path d="M98 4C84 12 76 22 86 34C98 28 104 18 98 4Z" fill="#6F8F44" opacity="0.72"/>
-        <path d="M68 2C56 8 48 15 54 24C64 22 70 14 68 2Z" fill="#8EAD58" opacity="0.65"/>
-      </svg>
-      <div class="search-pill">
-        <i class="bi bi-search text-muted"></i>
-        <input type="text" id="siswaTopSearch" placeholder="Cari materi, tugas, atau kuis..." onkeydown="handleSiswaTopSearch(event)" />
-      </div>
-      <div class="d-flex align-items-center gap-3">
-        <span class="fw-semibold small text-muted d-none" id="siswaPageTitle">Beranda</span>
-        <button class="btn btn-sm btn-light border rounded-circle" onclick="switchSiswaSection('notifikasi')" title="Notifikasi">
-          <i class="bi bi-bell"></i>
+    <header class="saas-topbar topbar">
+      <div class="saas-topbar-left">
+        <button
+          type="button"
+          class="saas-icon-btn"
+          onclick="toggleSidebar('siswaSidebar')"
+          title="Tampilkan / Sembunyikan Menu"
+          aria-label="Toggle Sidebar"
+        >
+          <i data-lucide="menu"></i>
         </button>
-        <div class="d-flex align-items-center gap-2">
-          <div class="scout-avatar" id="siswaTopAvatar">P</div>
-          <div class="d-none d-xl-block lh-sm">
-            <div class="small fw-bold" id="siswaUserName">-</div>
-            <div class="text-muted" style="font-size: 0.72rem;" id="siswaKelasBadge">-</div>
+        <div class="saas-page-heading">
+          <h1 class="saas-page-title" id="siswaPageTitle">Beranda Siswa</h1>
+          <span class="saas-page-subtitle" id="siswaPageSubtitle">Ringkasan belajar dan keaktifan Pramuka</span>
+        </div>
+      </div>
+
+      <div class="saas-topbar-right">
+        <button
+          type="button"
+          class="saas-icon-btn"
+          onclick="switchSiswaSection('notifikasi')"
+          title="Notifikasi & Pengumuman"
+          aria-label="Notifikasi"
+        >
+          <i data-lucide="bell"></i>
+          <span id="siswaNotifDot" class="saas-notif-dot d-none"></span>
+        </button>
+
+        <span class="saas-topbar-divider" aria-hidden="true"></span>
+
+        <div class="saas-profile-dropdown">
+          <button
+            type="button"
+            class="saas-profile-btn"
+            id="siswaProfileTrigger"
+            onclick="toggleTopbarProfileMenu('siswaProfileMenu', this)"
+            aria-expanded="false"
+            aria-haspopup="true"
+            title="Menu Profil"
+          >
+            <div class="saas-avatar" id="siswaTopAvatar">P</div>
+            <div class="saas-profile-meta">
+              <span class="saas-profile-name" id="siswaUserName">-</span>
+              <span class="saas-profile-role" id="siswaKelasBadge">Anggota Pramuka</span>
+            </div>
+            <i data-lucide="chevron-down" class="saas-chevron"></i>
+          </button>
+
+          <div id="siswaProfileMenu" class="saas-profile-menu" role="menu">
+            <button type="button" class="saas-menu-item" role="menuitem" onclick="closeTopbarProfileMenus(); switchSiswaSection('profil');">
+              <i data-lucide="user"></i><span>Profil Saya</span>
+            </button>
+            <button type="button" class="saas-menu-item" role="menuitem" onclick="closeTopbarProfileMenus(); openChangePasswordModal(false);">
+              <i data-lucide="key-round"></i><span>Ganti Password</span>
+            </button>
+            <button type="button" class="saas-menu-item" role="menuitem" onclick="closeTopbarProfileMenus(); switchSiswaSection('akun');">
+              <i data-lucide="settings"></i><span>Pengaturan Akun</span>
+            </button>
+            <div class="saas-menu-divider"></div>
+            <button type="button" class="saas-menu-item danger" role="menuitem" onclick="closeTopbarProfileMenus(); handleLogout();">
+              <i data-lucide="log-out"></i><span>Logout</span>
+            </button>
           </div>
         </div>
       </div>
@@ -3387,6 +3730,11 @@
   function toggleSidebar(sidebarId) {
     const el = document.getElementById(sidebarId);
     if (!el) return;
+    if (window.innerWidth >= 992) {
+      const shell = el.closest('.app-shell');
+      if (shell) shell.classList.toggle('sidebar-collapsed');
+      return;
+    }
     const willOpen = !el.classList.contains('open');
     closeAllSidebars();
     if (willOpen) {
@@ -3394,6 +3742,49 @@
       const bd = document.getElementById('sidebarBackdrop');
       if (bd) bd.classList.add('show');
     }
+  }
+
+  function closeTopbarProfileMenus() {
+    document.querySelectorAll('.saas-profile-menu.show').forEach(function (m) {
+      m.classList.remove('show');
+    });
+    document.querySelectorAll('.saas-profile-btn[aria-expanded="true"]').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function toggleTopbarProfileMenu(menuId, triggerBtn) {
+    const menu = document.getElementById(menuId);
+    if (!menu) return;
+    const willOpen = !menu.classList.contains('show');
+    closeTopbarProfileMenus();
+    if (willOpen) {
+      menu.classList.add('show');
+      if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.saas-profile-dropdown')) {
+      closeTopbarProfileMenus();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeTopbarProfileMenus();
+  });
+
+  async function refreshTopbarNotificationDot() {
+    try {
+      const token = getAuthToken();
+      if (!token) return;
+      const res = await callGas('listNotifications', token);
+      const hasNotif = !!(res && res.success && Array.isArray(res.data) && res.data.length > 0);
+      ['adminNotifDot', 'siswaNotifDot'].forEach(function (id) {
+        const dot = document.getElementById(id);
+        if (dot) dot.classList.toggle('d-none', !hasNotif);
+      });
+    } catch (e) { /* silent */ }
   }
 
   function showView(viewId) {
@@ -3470,8 +3861,11 @@
     currentStudentProfile = profile || null;
 
     if (user.role === 'ADMIN' || user.role === 'PEMBINA') {
-      document.getElementById('adminUserName').textContent = user.namaTampilan;
-      document.getElementById('adminRoleBadge').textContent = user.role;
+      const nama = user.namaTampilan || 'Pembina Utama';
+      document.getElementById('adminUserName').textContent = nama;
+      document.getElementById('adminRoleBadge').textContent = user.role === 'ADMIN' ? 'Admin Pangkalan' : 'Pembina Pramuka';
+      const admAv = document.getElementById('adminTopAvatar');
+      if (admAv) admAv.textContent = nama.charAt(0).toUpperCase();
       showView('viewAdmin');
       loadAdminDashboardSummary();
       loadAdminAnalyticsCharts();
@@ -3479,6 +3873,8 @@
       renderSiswaView(user, profile);
       showView('viewSiswa');
     }
+    refreshTopbarNotificationDot();
+    refreshLucideIcons();
 
     if (user.wajibGantiPassword) {
       openChangePasswordModal(true);
@@ -3567,6 +3963,32 @@
     document.querySelectorAll('#adminSidebar .nav-item').forEach(function (b) { b.classList.remove('active'); });
     if (btnEl) btnEl.classList.add('active');
     closeAllSidebars();
+
+    const adminSubtitles = {
+      dashboard: 'Ringkasan aktivitas dan perkembangan Pramuka',
+      anggota: 'Kelola biodata anggota, kelas, dan regu',
+      akun: 'Manajemen akun login dan reset password siswa',
+      kelasregu: 'Distribusi anggota berdasarkan kelas dan regu',
+      kegiatan: 'Agenda latihan rutin, perkemahan, dan lomba',
+      absensi: 'QR Code dinamis dan rekap kehadiran anggota',
+      materi: 'Pengelolaan modul, video, dan bahan ajar',
+      progres: 'Pantau ketercapaian belajar tiap anggota',
+      tugas: 'Pembuatan tugas dan penilaian hasil kerja siswa',
+      ujian: 'Bank soal, paket ujian, dan hasil evaluasi',
+      penilaian: 'Penilaian sikap karakter dan keterampilan Pramuka',
+      poin: 'Poin keaktifan, peringkat, dan profil anggota',
+      kas: 'Pencatatan pemasukan, pengeluaran, dan struk kas',
+      laporan: 'Rekapitulasi data dan export laporan terpusat',
+      notifikasi: 'Kirim pengumuman ke seluruh anggota',
+      pengaturan: 'Konfigurasi sistem dan status fondasi LMS'
+    };
+    const subEl = document.getElementById('adminPageSubtitle');
+    if (subEl) subEl.textContent = adminSubtitles[sec] || 'Pembina Pramuka';
+
+    if (sec === 'notifikasi') {
+      const dot = document.getElementById('adminNotifDot');
+      if (dot) dot.classList.add('d-none');
+    }
 
     if (sec === 'dashboard') {
       document.getElementById('adminSecDashboard').classList.remove('d-none');
@@ -3978,7 +4400,9 @@
 
   function handleSiswaTopSearch(event) {
     if (event.key !== 'Enter') return;
-    const kw = document.getElementById('siswaTopSearch').value.trim();
+    const inp = document.getElementById('siswaTopSearch');
+    if (!inp) return;
+    const kw = inp.value.trim();
     switchSiswaSection('ruangbelajar');
     const matSearch = document.getElementById('filterSiswaMatSearch');
     if (matSearch) {
@@ -4002,6 +4426,29 @@
       b.classList.toggle('active', b.getAttribute('data-sec') === sec);
     });
     closeAllSidebars();
+
+    const siswaSubtitles = {
+      beranda: 'Ringkasan belajar dan keaktifan Pramuka',
+      profil: 'Biodata, foto profil, dan informasi akun',
+      scan: 'Pindai QR Code kehadiran kegiatan Pramuka',
+      riwayat: 'Catatan kehadiran latihan dan kegiatan',
+      kegiatan: 'Daftar agenda kegiatan kepramukaan',
+      ruangbelajar: 'Akses modul, materi, dan video pembelajaran',
+      tugas: 'Daftar tugas dan pengumpulan jawaban',
+      kuis: 'Ujian dan kuis evaluasi kepramukaan',
+      hasil: 'Nilai ujian, sikap, dan keterampilan',
+      poin: 'Saldo poin keaktifan dan pencapaian SKU/SKK',
+      ranking: 'Peringkat keaktifan anggota Pramuka',
+      notifikasi: 'Pengumuman terbaru dari Pembina',
+      akun: 'Keamanan akun dan ganti password'
+    };
+    const siswaSubEl = document.getElementById('siswaPageSubtitle');
+    if (siswaSubEl) siswaSubEl.textContent = siswaSubtitles[sec] || 'Anggota Pramuka';
+
+    if (sec === 'notifikasi') {
+      const dot = document.getElementById('siswaNotifDot');
+      if (dot) dot.classList.add('d-none');
+    }
 
     if (sec === 'beranda') {
       document.getElementById('siswaSecBeranda').classList.remove('d-none');
