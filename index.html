@@ -1951,25 +1951,43 @@
 
       <!-- SCAN ABSENSI QR -->
       <div id="siswaSecScan" class="d-none">
-        <div class="scout-card text-center mx-auto" style="max-width: 520px;">
-          <h2 class="h6 fw-bold text-success-emphasis mb-2">Scan QR Code Absensi</h2>
-          <p class="small text-muted mb-3">Gunakan kamera HP untuk memfoto QR Code di layar Pembina.</p>
-          <div id="qrReaderBox" class="mx-auto mb-3" style="max-width: 340px;"></div>
+        <div class="scout-card mx-auto" style="max-width: 480px;">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="sand-icon-box" style="width:40px;height:40px;border-radius:11px;font-size:1.15rem;">
+              <i class="bi bi-qr-code-scan"></i>
+            </div>
+            <div class="text-start">
+              <h2 class="h6 fw-bold text-success-emphasis mb-0">Scan QR Code Absensi</h2>
+              <div class="small text-muted">Arahkan kamera ke QR Code di layar Pembina.</div>
+            </div>
+          </div>
+
+          <div class="p-2 rounded-4 my-3 text-center" style="background: #f8f4ea; border: 2px dashed #d3c5aa;">
+            <div id="qrReaderBox" class="mx-auto" style="max-width: 340px; min-height: 180px;"></div>
+          </div>
+
           <input type="file" id="qrCameraFileInput" accept="image/*" capture="environment" class="d-none" onchange="scanQrFromCameraFile(event)" />
           <input type="file" id="qrGalleryFileInput" accept="image/*" class="d-none" onchange="scanQrFromCameraFile(event)" />
-          <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-            <button type="button" class="btn btn-sm btn-scout" onclick="document.getElementById('qrCameraFileInput').click()">
-              <i class="bi bi-camera me-1"></i> Ambil Foto QR (Kamera HP)
+
+          <div class="d-grid gap-2">
+            <button id="btnStartScanner" type="button" class="btn btn-scout py-2 fw-semibold" onclick="startSiswaQrScanner()">
+              <i class="bi bi-camera-video-fill me-2"></i>Buka Kamera Langsung
             </button>
-            <button type="button" class="btn btn-sm btn-outline-success" onclick="document.getElementById('qrGalleryFileInput').click()">
-              <i class="bi bi-image me-1"></i> Upload dari Galeri / File
+            <button id="btnStopScanner" type="button" class="btn btn-outline-danger py-2 fw-semibold d-none" onclick="stopSiswaQrScanner()">
+              <i class="bi bi-stop-circle me-2"></i>Matikan Kamera
             </button>
-            <button id="btnStartScanner" class="btn btn-sm btn-outline-secondary" onclick="startSiswaQrScanner()">Kamera Langsung</button>
-            <button id="btnStopScanner" class="btn btn-sm btn-outline-secondary d-none" onclick="stopSiswaQrScanner()">Matikan Kamera</button>
-          </div>
-          <div class="input-group input-group-sm">
-            <input type="text" id="manualQrTokenInput" class="form-control" placeholder="Atau tempel kode token QR di sini..." />
-            <button class="btn btn-outline-success" type="button" onclick="submitManualQrToken()">Kirim</button>
+            <div class="row g-2">
+              <div class="col-6">
+                <button type="button" class="btn btn-sm btn-outline-success w-100 py-2" onclick="document.getElementById('qrCameraFileInput').click()">
+                  <i class="bi bi-camera me-1"></i> Foto QR
+                </button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn btn-sm btn-outline-success w-100 py-2" onclick="document.getElementById('qrGalleryFileInput').click()">
+                  <i class="bi bi-image me-1"></i> Upload Galeri
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
